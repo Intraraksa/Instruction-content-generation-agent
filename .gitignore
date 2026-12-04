@@ -1,0 +1,16 @@
+# Secrets
+.env
+credentials.json
+token.json
+
+# Disposable intermediates
+.tmp/
+
+# Run records and published course packages
+audit/
+output/
+
+# Python
+__pycache__/
+*.pyc
+.venv/

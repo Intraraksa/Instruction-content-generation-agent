@@ -1,0 +1,64 @@
+%% AI-Powered Learning Content Generation (POC)
+%% Grey = Python code, orange = Claude, green = human decision, red = stop
+flowchart TD
+    DOCS[/"Business documents and policies<br/>PDF, Word, Markdown, text"/]
+
+    subgraph S1["Step 1: Review documents"]
+        INGEST["Read files and split into sections"]
+        SCREEN{"Blocked data found?"}
+    end
+
+    subgraph S2["Step 2: Identify learning objectives"]
+        OBJ(["Claude drafts course outline and objectives"])
+        CHKOBJ["Check source quotes and counts"]
+        GATE1{{"Gate 1: designer reviews objectives"}}
+    end
+
+    subgraph S3["Steps 3 and 4: Develop content and quizzes"]
+        LEAD(["Claude writes first queued module: lesson and quiz"])
+        REST(["Claude writes other queued modules in parallel"])
+    end
+
+    subgraph S5["Step 5: Review accuracy and compliance"]
+        CHKMOD["Code checks: quotes, numbers, banned phrases, quiz validity"]
+        AIREV(["Claude reviews accuracy and compliance"])
+        FIX{"Serious findings and auto-fix rounds left?"}
+        PLAN["Select affected modules and attach findings"]
+        GATE2{{"Gate 2: designer reviews final draft"}}
+    end
+
+    subgraph S6["Step 6: Publish"]
+        PUB["Create output files"]
+        OUT[/"course.docx, quiz.csv, review_report.docx, audit.jsonl"/]
+        LMS[("LMS: uploaded by the designer")]
+    end
+
+    CLOSE["Close run: nothing published"]
+
+    DOCS --> INGEST --> SCREEN
+    SCREEN -- "yes, no override" --> CLOSE
+    SCREEN -- "no" --> OBJ
+    OBJ --> CHKOBJ --> GATE1
+    GATE1 -- "edit" --> CHKOBJ
+    GATE1 -- "revise with feedback" --> OBJ
+    GATE1 -- "reject" --> CLOSE
+    GATE1 -- "approve" --> LEAD
+    LEAD --> REST --> CHKMOD
+    CHKMOD --> AIREV --> FIX
+    FIX -- "yes, max 2 rounds" --> PLAN
+    PLAN -- "rewrite affected modules" --> LEAD
+    FIX -- "no" --> GATE2
+    GATE2 -- "edit, then re-check" --> CHKMOD
+    GATE2 -- "revise with feedback" --> PLAN
+    GATE2 -- "reject" --> CLOSE
+    GATE2 -- "approve" --> PUB
+    PUB --> OUT --> LMS
+
+    classDef det fill:#eef2f7,stroke:#5b6b7f,color:#111111
+    classDef ai fill:#fde9d9,stroke:#c65d21,color:#111111
+    classDef human fill:#e3f4e1,stroke:#3d8b37,color:#111111
+    classDef stop fill:#fbe0e0,stroke:#b33a3a,color:#111111
+    class INGEST,SCREEN,CHKOBJ,CHKMOD,FIX,PLAN,PUB det
+    class OBJ,LEAD,REST,AIREV ai
+    class GATE1,GATE2 human
+    class CLOSE stop

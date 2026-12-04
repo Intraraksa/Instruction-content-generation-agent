@@ -1,0 +1,52 @@
+{
+  "version": "0.1-illustrative",
+  "status": "ILLUSTRATIVE ONLY. Replace with rules owned and approved by Legal and Compliance.",
+  "disclaimer": "This training material was drafted with AI assistance and approved by a named reviewer. It summarises source documents and does not replace them. If it differs from a source policy, the source policy applies.",
+  "banned_patterns": [
+    {
+      "id": "B-01",
+      "pattern": "guaranteed\\s+(?:approval|acceptance)|(?:approval|acceptance)\\s+is\\s+guaranteed",
+      "severity": "blocker",
+      "reason": "Training must not promise approval."
+    },
+    {
+      "id": "B-02",
+      "pattern": "risk[- ]free",
+      "severity": "major",
+      "reason": "Absolute claims are not allowed."
+    },
+    {
+      "id": "B-03",
+      "pattern": "(?:interest|fees?)\\s+(?:will\\s+be|is|are)\\s+(?:always\\s+|automatically\\s+)?waived",
+      "severity": "major",
+      "reason": "Waivers must not be described as automatic."
+    }
+  ],
+  "review_rules": [
+    {
+      "id": "R-01",
+      "severity": "blocker",
+      "rule": "Do not state or imply that a customer assistance request will be approved."
+    },
+    {
+      "id": "R-02",
+      "severity": "blocker",
+      "rule": "When a lesson covers a situation where the source requires a customer disclosure, include that disclosure."
+    },
+    {
+      "id": "R-03",
+      "severity": "major",
+      "rule": "Use respectful, non-judgemental language about customers in financial difficulty."
+    },
+    {
+      "id": "R-04",
+      "severity": "major",
+      "rule": "Do not give legal, tax or credit advice beyond what the source documents say."
+    },
+    {
+      "id": "R-05",
+      "severity": "major",
+      "rule": "Escalation paths and time limits must match the source exactly."
+    }
+  ]
+}
